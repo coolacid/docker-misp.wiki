@@ -18,7 +18,7 @@ Run cert bot: `sudo certbot certonly --webroot`
 Answer the questions, your webroot is the parent directory where you put $MISPDIR above
 
 Step 4: 
-Create symlinks in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME`
+Create file links (MUST NOT BE SymLinks!) in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME`
 
 Step 5:
 Add the following line to `/etc/letsencrypt/cli.ini`
