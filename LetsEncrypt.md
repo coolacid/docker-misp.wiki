@@ -1,25 +1,34 @@
-How I (coolacid) got Let's Encrypt Certs into docker-misp.
+Getting Let's Encrypt SSL Certs working (Work in progress)
 
-Note 1: This instance is directly accessible to the internet, and only running MISP.
-Note 2: I'll also be using HTTP-01 challenge verification.
-Note 3: This is a work in progress
-Note 4: $MISPDIR is the directory you have the docker-compose.yaml file in
+ - Note 1: This instance is directly accessible to the internet, and only running MISP. 
+   
+ - Note 2: I'll also be using HTTP-01 challenge verification. 
 
-Step 1: 
-Add a volume mount to the misp instance which connects to a .well-known directory - IE:
+ - Note 3: $MISPDIR is the directory you have the docker-compose.yaml file in
+
+**Step 1:** 
+
+Add a volume mount to the MISP instance which connects to a `.well-known` directory:
+
 `- "$MISPDIR/.well-known:/var/www/MISP/app/webroot/.well-known"`
 
-Step 2: 
-Install Certbot
+**Step 2:** 
 
-Step 3: 
-Run cert bot: `sudo certbot certonly --webroot`
+Install certbot
 
-Answer the questions, your webroot is the parent directory where you put $MISPDIR above
+**Step 3:** 
 
-Step 4: 
-Create file links (MUST NOT BE SymLinks!) in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME`
+Run certbot: `sudo certbot certonly --webroot`
 
-Step 5:
-Add the following line to `/etc/letsencrypt/cli.ini`
+Answer the questions, your webroot is $MISPDIR, not the `.well-known` directory
+
+**Step 4:** 
+
+Create file links in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME` to the certificate files
+
+ - These must **not** be Symlinks as they will not link correctly inside the container
+
+**Step 5:**
+
+Add the following line to `/etc/letsencrypt/cli.ini` to restart the container on certificate updates
 `deploy-hook = docker restart docker-misp_misp_1`
