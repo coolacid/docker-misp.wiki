@@ -24,10 +24,10 @@ Answer the questions, your webroot is $MISPDIR, not the `.well-known` directory
 
 **Step 4:** 
 
-Create file links in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME` to the certificate files
+Create file links in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/live/$HOSTNAME` to the certificate files. Use the `fullchain1.pem` file with nginx
 
  - These must **not** be Symlinks as they will not link correctly inside the container
- - `ln -f /etc/letsencrypt/archive/$HOSTNAME/fullchain1.pem cert.pem` ** nginx really needs the full chain
+ - `ln -f /etc/letsencrypt/archive/$HOSTNAME/fullchain1.pem cert.pem`
  - `ln -f /etc/letsencrypt/archive/$HOSTNAME/privkey1.pem key.pem`
 
 **Step 5:**
