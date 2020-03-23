@@ -33,4 +33,4 @@ Create file links in `$MISPDIR/ssl` similar to the files in `/etc/letsencrypt/li
 **Step 5:**
 
 Add the following line to `/etc/letsencrypt/cli.ini` to restart the container on certificate updates
-`deploy-hook = docker restart docker-misp_misp_1`
+`deploy-hook = docker exec docker-misp_misp_1 /usr/sbin/nginx -s reload`
